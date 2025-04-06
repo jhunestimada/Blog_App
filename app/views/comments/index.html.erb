@@ -1,0 +1,21 @@
+<h1>All Comments</h1>
+
+<% @comments.each do |comment| %>
+
+ <div class="comment-box">
+    <p><b> ID:</b> <%= comment.id  %> </p>
+    <p><b> Commenter:</b> <%= comment.commenter %> </p>
+    <p><b> Comment Body:</b> <%= comment.body %> </p>
+
+  
+     <%= link_to "View Comment", article_comment_path(comment.article, comment) %> <br>
+
+     <%= link_to "Edit Comment", edit_article_comment_path(comment.article, comment) %> <br>
+  
+     <%= link_to 'Delete', article_comment_path(comment.article, comment), data: {
+            turbo_method: :delete,
+            turbo_confirm: "Are you sure?" } %>
+
+  </div> 
+ 
+<% end %>

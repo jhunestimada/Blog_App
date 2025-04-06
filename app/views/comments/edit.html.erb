@@ -1,0 +1,37 @@
+<h1>Edit Comment</h1>
+
+<div class="comment-box">
+
+  <%= form_with(model: [@article, @comment]) do |form| %>
+    
+    <div>
+    <%= form.label :commenter %><br>
+    <%= form.text_field :commenter %>
+    <br>
+    <br>
+    <%= form.label :body %><br>
+    <%= form.text_area :body, rows: 4 %>
+    </div>
+  
+    <div>
+    <%= form.submit "Update Comment" %>
+    </div>
+    <br>
+
+    <% @comment.errors.full_messages.each do |message| %>
+      <div><%= message %></div>
+
+    <% end %>
+
+</div>
+
+  <% end %>
+
+
+
+    
+
+
+
+
+

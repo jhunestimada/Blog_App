@@ -1,0 +1,62 @@
+<h1><%= @article.title %></h1>
+<div class="comment-box">
+
+  <p><%= @article.body %></p>
+
+  <li><%= link_to "Home", root_path  %></li> <br>
+  <li><%= link_to "Edit", edit_article_path(@article) %></li> <br>
+  <li><%= link_to "Destroy", article_path(@article), data: {
+                    turbo_method: :delete,
+                    turbo_confirm: "Are you sure?"
+                  } %></li>
+
+</div>
+
+<h2>Comments</h2>
+<div class="comment-box">
+
+<% @article.comments.each do |comment| %>
+  <% if comment.body.present? %> 
+    <div class="comment">
+      <p><b>Commenter :</b> <%= comment.commenter %></p>
+      <p><b>Comment Body :</b> <%= comment.body %></p>
+    </div>
+  <% end %>
+  
+<% end %>
+  <%= link_to "Show All Comments", article_comments_path(@article) %>
+</div>
+
+<h2>Add a comment:</h2>
+<div class="comment-box">
+
+  <%= form_with(model: [ @article, @comment || @article.comments.build ]) do |form| %>
+   <p>
+      <%= form.label :commenter %><br>
+      <%= form.text_field :commenter %>
+    </p>
+
+    <p>
+      <%= form.label :body %><br>
+      <%= form.text_area :body %>
+    </p>
+
+    <p>
+     <%= form.submit %>
+   </p>
+
+      <% if @comment && @comment.errors.any? %>
+  
+        <% @comment.errors.full_messages.each do |message| %>
+        <div> <%= message %> </div>
+        
+      <% end %>
+     
+   <% end %>
+
+  </div>
+
+<% end %>
+
+
+
